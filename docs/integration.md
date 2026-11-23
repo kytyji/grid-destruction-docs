@@ -222,6 +222,16 @@ Components** → Actor Class **`LyraPlayerController`**, Component Class
 **`GridNetClientComponent`**, Client ✓ Server ✓. Lyra sets `MaxClientRate` to
 200000, so the default `MaxBytesPerSecond` leaves room for everything else.
 
+## Curved and shaped walls
+
+Nothing changes at the call site: a hit is a world point and a direction, and a curved or shaped wall maps it onto
+its own surface. If your code places things against a wall (decals, effects, cover points), do not take the actor's
+forward vector as the wall's normal everywhere. In C++, `UGridDataComponent::OutwardNormalAtWorld` gives the
+surface normal at a world point; the debris and collapse events already carry the normal where they happened.
+
+A wall's bend and outline replicate with its configuration: on a wall spawned at runtime, set them before it
+finishes spawning, as you would its size.
+
 ## Cost at the call site
 
 - **Path A** is a component lookup and a function call. No allocation.

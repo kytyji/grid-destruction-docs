@@ -57,6 +57,7 @@ nav:
   - Quick start: quick-start.md
   - Guides:
       - Setup: setup.md
+      - Curved and shaped walls: shapes.md
       - Surface presets: surface-presets.md
       - Damage material: damage-material.md
       - Effects and sounds: effects.md

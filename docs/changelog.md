@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.3.0
+
+**Curved walls**
+
+- A wall can bend into an arc: set a radius (positive for convex, negative for concave) and, if you like, an angle
+  that sets the width. The radius must be at least the thickness; a smaller one keeps the wall flat and says why in
+  the log.
+- Damage, blasts, rebar, debris, dust, rubble and collapses follow the curve. Curved walls join flat and curved
+  neighbours, so rounded corners, bays and towers hold and fall as one building.
+- An orange bend handle in the viewport bends a wall by dragging and shows its radius and angle. Build arrows on a
+  curved wall continue it along the curve.
+
+**Shaped walls**
+
+- Any outline, drawn with a spline on the wall: gables, arch-headed and truncated walls. The edge draws straight or
+  smooth instead of in steps of cells.
+- A roof or floor slab resting on a sloped edge (under 45°) is held up by it.
+
+**Edges**
+
+- Caps on arches and slopes are unwrapped along the outline: brick courses follow the curve instead of turning in
+  patches.
+- Weighted normals on the edges of walls and holes: large faces stay flat to their edges, arches shade smoothly, sharp
+  corners stay sharp. **Legacy Normals** on the wall's mesh component brings back the old shading for comparison.
+
+**Wall pieces**
+
+- Wall variants carry a bend and an outline, so kits can hold curved and shaped pieces.
+- The showcase level has a new row of shapes.
+
+See [Curved and shaped walls](shapes.md).
+
+!!! note "After updating from 1.2.0"
+    Flat walls behave as before; nothing in existing levels needs to change.
+
 ## 1.2.0
 
 **Collapses**

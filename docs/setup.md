@@ -74,6 +74,9 @@ Select a wall in the level and handles appear in front of it:
 
 Every click and drag is one Ctrl+Z. The handles exist only in the editor.
 
+An **orange point** in the middle of the face bends the wall into an arc; see
+[Curved and shaped walls](shapes.md).
+
 ### Wall pieces and kits
 
 Make your own pieces once, then build from them.
