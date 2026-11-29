@@ -30,6 +30,12 @@
 **Wall pieces**
 
 - Wall variants carry a bend and an outline, so kits can hold curved and shaped pieces.
+
+**Fixes**
+
+- **Grid Destructible Wall** is listed in the Place Actors panel again.
+- A heavy hit next to a capped edge or under a shaped wall's slope no longer cuts a narrow slit down the wall: an
+  edge chip goes no deeper than the wall is thick.
 - The showcase level has a new row of shapes.
 
 See [Curved and shaped walls](shapes.md).
