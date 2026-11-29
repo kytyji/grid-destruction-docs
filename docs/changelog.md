@@ -21,9 +21,11 @@
 **Edges**
 
 - Caps on arches and slopes are unwrapped along the outline: brick courses follow the curve instead of turning in
-  patches.
+  patches. **Cap UV Mode** on the wall picks along the outline, across it, or the old mapping.
+- A slope or an arch's crown follows the wall's **Top** cap flag, like a rectangle's top edge.
+- The texture on caps and hole rims no longer flips from cell to cell on some slopes (tangents follow the UV).
 - Weighted normals on the edges of walls and holes: large faces stay flat to their edges, arches shade smoothly, sharp
-  corners stay sharp. **Legacy Normals** on the wall's mesh component brings back the old shading for comparison.
+  corners (under 45°) stay sharp. **Legacy Normals** on the wall's mesh component brings back the old shading for comparison.
 
 **Wall pieces**
 

@@ -63,10 +63,15 @@ round-headed wall and an arched door. Each has a label.
 ## Edges and shading
 
 The cap along a slanted or curved part of an outline is unwrapped along the outline, so brick courses and grain
-follow an arch or a slope. Vertical and horizontal parts look exactly like a rectangular wall's.
+follow an arch or a slope. Vertical and horizontal parts look exactly like a rectangular wall's. **Cap UV Mode**
+(under **Wall → Shape**) chooses how: **Along Outline** (default), **Across Outline** (the texture turned 90°) or
+**Rectangle** (as before 1.3).
+
+A slope or an arch's crown counts as the wall's top edge: untick **Top** under **Cap Edges** and it is left open,
+like the top of a rectangular wall.
 
 Edges are shaded with weighted normals, as in hard-surface modelling tools: a large face stays flat right up to its
-edge, and an edge turns smoothly where its pieces meet at less than **Edge Smoothing Angle Deg** (60 by default, on
+edge, and an edge turns smoothly where its pieces meet at less than **Edge Smoothing Angle Deg** (45 by default, on
 the surface material entry). An arch is smooth, a gable's ridge stays sharp. Tick **Legacy Normals** on the wall's
 mesh component to compare with the shading before 1.3.
 
