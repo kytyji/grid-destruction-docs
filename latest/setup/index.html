@@ -18,7 +18,7 @@
         <link rel="prev" href="../quick-start/">
       
       
-        <link rel="next" href="../surface-presets/">
+        <link rel="next" href="../shapes/">
       
       
         
@@ -323,6 +323,8 @@
   
     
     
+      
+        
       
         
       
@@ -729,6 +731,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curved and shaped walls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1339,6 +1369,8 @@ outside corner.</p>
   put.</li>
 </ul>
 <p>Every click and drag is one Ctrl+Z. The handles exist only in the editor.</p>
+<p>An <strong>orange point</strong> in the middle of the face bends the wall into an arc; see
+<a href="../shapes/">Curved and shaped walls</a>.</p>
 <h3 id="wall-pieces-and-kits">Wall pieces and kits<a class="headerlink" href="#wall-pieces-and-kits" title="Permanent link">&para;</a></h3>
 <p>Make your own pieces once, then build from them.</p>
 <p>The plugin ships samples to start from in <strong>GridDestruction Content →
@@ -1590,6 +1622,15 @@ the viewport to check.</p>
 collider every time a hole opens or closes (never on a dent), and the engine
 rebuilds the tiles under it in the background. With the default <strong>Static</strong>
 navmesh the walls are still obstacles, but a hole is never walkable.</p>
+<p>With a Dynamic navmesh, also tick <strong>Do Fully Async Nav Data Gathering</strong> on the
+level's <strong>RecastNavMesh</strong> actor (Details → Generation, advanced), or set it for
+the project in <code>DefaultEngine.ini</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[/Script/NavigationSystem.RecastNavMesh]</span>
+<span class="na">RuntimeGeneration</span><span class="o">=</span><span class="s">Dynamic</span>
+<span class="na">bDoFullyAsyncNavDataGathering</span><span class="o">=</span><span class="s">True</span>
+</code></pre></div>
+<p>Otherwise the engine reads the colliders of every collapsing wall on the game
+thread, which shows as hitches when a large building comes down.</p>
 <h2 id="pre-damaged-walls-and-saved-damage-beta">Pre-damaged walls and saved damage (beta)<a class="headerlink" href="#pre-damaged-walls-and-saved-damage-beta" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Beta</p>
@@ -1723,13 +1764,13 @@ damage they started with: their Initial Damage, else intact. The sample characte
         
         
           
-          <a href="../surface-presets/" class="md-footer__link md-footer__link--next" aria-label="Next: Surface presets">
+          <a href="../shapes/" class="md-footer__link md-footer__link--next" aria-label="Next: Curved and shaped walls">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Surface presets
+                Curved and shaped walls
               </div>
             </div>
             <div class="md-footer__button md-icon">

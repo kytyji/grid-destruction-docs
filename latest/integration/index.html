@@ -330,6 +330,8 @@
       
         
       
+        
+      
     
     
     
@@ -390,6 +392,34 @@
     
   
     Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curved and shaped walls
   
 
     
@@ -732,6 +762,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#curved-and-shaped-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curved and shaped walls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cost-at-the-call-site" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1025,6 +1066,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curved-and-shaped-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curved and shaped walls
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1342,6 +1394,13 @@ the <strong>ShooterCore</strong> GameFeatureData (or your Experience's) → <str
 Components</strong> → Actor Class <strong><code>LyraPlayerController</code></strong>, Component Class
 <strong><code>GridNetClientComponent</code></strong>, Client ✓ Server ✓. Lyra sets <code>MaxClientRate</code> to
 200000, so the default <code>MaxBytesPerSecond</code> leaves room for everything else.</p>
+<h2 id="curved-and-shaped-walls">Curved and shaped walls<a class="headerlink" href="#curved-and-shaped-walls" title="Permanent link">&para;</a></h2>
+<p>Nothing changes at the call site: a hit is a world point and a direction, and a curved or shaped wall maps it onto
+its own surface. If your code places things against a wall (decals, effects, cover points), do not take the actor's
+forward vector as the wall's normal everywhere. In C++, <code>UGridDataComponent::OutwardNormalAtWorld</code> gives the
+surface normal at a world point; the debris and collapse events already carry the normal where they happened.</p>
+<p>A wall's bend and outline replicate with its configuration: on a wall spawned at runtime, set them before it
+finishes spawning, as you would its size.</p>
 <h2 id="cost-at-the-call-site">Cost at the call site<a class="headerlink" href="#cost-at-the-call-site" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Path A</strong> is a component lookup and a function call. No allocation.</li>

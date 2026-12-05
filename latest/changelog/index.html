@@ -328,6 +328,8 @@
       
         
       
+        
+      
     
     
     
@@ -388,6 +390,34 @@
     
   
     Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curved and shaped walls
   
 
     
@@ -640,6 +670,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#130" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#120" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#110" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -696,6 +748,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#130" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#120" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#110" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -735,6 +809,78 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="130">1.3.0<a class="headerlink" href="#130" title="Permanent link">&para;</a></h2>
+<p><strong>Curved walls</strong></p>
+<ul>
+<li>A wall can bend into an arc: set a radius (positive for convex, negative for concave) and, if you like, an angle
+  that sets the width. The radius must be at least the thickness; a smaller one keeps the wall flat and says why in
+  the log.</li>
+<li>Damage, blasts, rebar, debris, dust, rubble and collapses follow the curve. Curved walls join flat and curved
+  neighbours, so rounded corners, bays and towers hold and fall as one building.</li>
+<li>An orange bend handle in the viewport bends a wall by dragging and shows its radius and angle. Build arrows on a
+  curved wall continue it along the curve.</li>
+</ul>
+<p><strong>Shaped walls</strong></p>
+<ul>
+<li>Any outline, drawn with a spline on the wall: gables, arch-headed and truncated walls. The edge draws straight or
+  smooth instead of in steps of cells.</li>
+<li>A roof or floor slab resting on a sloped edge (under 45°) is held up by it.</li>
+</ul>
+<p><strong>Edges</strong></p>
+<ul>
+<li>Caps on arches and slopes are unwrapped along the outline: brick courses follow the curve instead of turning in
+  patches. <strong>Cap UV Mode</strong> on the wall picks along the outline, across it, or the old mapping.</li>
+<li>A slope or an arch's crown follows the wall's <strong>Top</strong> cap flag, like a rectangle's top edge.</li>
+<li>The texture on caps and hole rims no longer flips from cell to cell on some slopes (tangents follow the UV).</li>
+<li>Weighted normals on the edges of walls and holes: large faces stay flat to their edges, arches shade smoothly, sharp
+  corners (under 45°) stay sharp. <strong>Legacy Normals</strong> on the wall's mesh component brings back the old shading for comparison.</li>
+</ul>
+<p><strong>Wall pieces</strong></p>
+<ul>
+<li>Wall variants carry a bend and an outline, so kits can hold curved and shaped pieces.</li>
+</ul>
+<p><strong>Fixes</strong></p>
+<ul>
+<li><strong>Grid Destructible Wall</strong> is listed in the Place Actors panel again.</li>
+<li>A heavy hit next to a capped edge or under a shaped wall's slope no longer cuts a narrow slit down the wall: an
+  edge chip goes no deeper than the wall is thick.</li>
+<li>The showcase level has a new row of shapes.</li>
+</ul>
+<p>See <a href="../shapes/">Curved and shaped walls</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">After updating from 1.2.0</p>
+<p>Flat walls behave as before; nothing in existing levels needs to change.</p>
+</div>
+<h2 id="120">1.2.0<a class="headerlink" href="#120" title="Permanent link">&para;</a></h2>
+<p><strong>Collapses</strong></p>
+<ul>
+<li>A building that loses its support comes down from the break outward over a few frames instead of in one long
+  frame. The hole, its rubble and the wall's collision appear together, so what is seen is what blocks.</li>
+<li>Rubble no longer starts inside the collider of the wall it fell from, and a wall that falls whole drops its
+  collision at once.</li>
+<li>Rubble, wall meshes and rebar are built on worker threads. On a test level with multi-storey buildings, frames
+  over 100 ms during collapses fell from 114 to 42.</li>
+<li>A background check, after a structure settles, that no piece is left standing in the air. It only reports: a
+  <code>HANGCHECK</code> warning in the log names the wall.</li>
+<li>New console variables: <code>grid.Rubble.FrameBudgetMs</code> (8, milliseconds a frame for showing what fell),
+  <code>grid.Rubble.ParallelWalls</code> (4), <code>grid.Mesh.ParallelBuild</code> (1), <code>grid.HangCheck</code> (1).</li>
+</ul>
+<p><strong>Fixes</strong></p>
+<ul>
+<li>Falling rubble keeps the damage paint of the wall it came from.</li>
+<li>Rebar falls with concrete that collapses after being hit; bars no longer stay in the air.</li>
+<li>Rubble no longer makes the navmesh rebuild while it flies.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Dynamic navmesh</p>
+<p>With <strong>Runtime Generation = Dynamic</strong>, also tick <strong>Do Fully Async Nav Data Gathering</strong> on your RecastNavMesh
+(see <a href="../setup/#ai-navigation">Setup → AI navigation</a>). Without it the engine gathers the colliders of collapsing
+walls on the game thread.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">After updating from 1.1.0</p>
+<p>Rebar now appears a frame or two after the concrete around it changes.</p>
+</div>
 <h2 id="110">1.1.0<a class="headerlink" href="#110" title="Permanent link">&para;</a></h2>
 <p><strong>Rebar</strong></p>
 <ul>

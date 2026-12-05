@@ -330,6 +330,8 @@
       
         
       
+        
+      
     
     
     
@@ -390,6 +392,34 @@
     
   
     Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curved and shaped walls
   
 
     
@@ -969,6 +999,14 @@ after BeginPlay.</p>
 <tr>
 <td>Bots do not path through holes</td>
 <td>Set the navmesh's Runtime Generation to <strong>Dynamic</strong> (<a href="../setup/#ai-navigation">Setup</a>).</td>
+</tr>
+<tr>
+<td>Hitches when a large building collapses</td>
+<td>With a Dynamic navmesh, tick <strong>Do Fully Async Nav Data Gathering</strong> (<a href="../setup/#ai-navigation">Setup</a>). <code>grid.Rubble.FrameBudgetMs</code> caps the milliseconds a frame spends showing what fell.</td>
+</tr>
+<tr>
+<td>A <code>HANGCHECK</code> warning in the log</td>
+<td>A piece was left standing with no support. Send the line and, if you can, the wall's damage snapshot.</td>
 </tr>
 </tbody>
 </table>
