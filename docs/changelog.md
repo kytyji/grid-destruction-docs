@@ -36,6 +36,8 @@
 - **Grid Destructible Wall** is listed in the Place Actors panel again.
 - A heavy hit next to a capped edge or under a shaped wall's slope no longer cuts a narrow slit down the wall: an
   edge chip goes no deeper than the wall is thick.
+- The sample weapons shoot along the camera's line, so a second shot into a fresh hole lands under the crosshair.
+  Your own weapons are not affected.
 - The showcase level has a new row of shapes.
 
 See [Curved and shaped walls](shapes.md).
