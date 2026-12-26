@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.4.0 (coming soon)
+
+**Mesh walls**
+
+- Turn a mesh you already have into a destructible wall: select it in the level, right-click, **Make Destructible
+  Wall**. The intact wall keeps the mesh's own look, and it breaks along uneven pieces instead of squares.
+- Panels, doors and slabs break from the front; crates, columns and furniture can break from every side.
+- Each material breaks its own way: boards splinter, bricks part along their mortar, metal tears and bends, window
+  glass cracks from where it is first hit.
+- Mesh walls and grid walls hold each other up, take the same damage calls, and replicate the same way: the server
+  decides every hit, and late joiners see the same holes.
+
+**Also in this version**
+
+- Marks left by shots belong to the wall and go away with the material under them.
+- Saved damage works on mesh walls too.
+
+!!! note "Not released yet"
+    This is a preview of the next version. Details may change before release.
+
 ## 1.3.0
 
 **Curved walls**
