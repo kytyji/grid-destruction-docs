@@ -363,7 +363,16 @@ On the wall's **GridCollapseVisual** component, not on the preset.
 | `EjectImpulse` | 400 | chunks fall back into the hole they made | chunks fly like litter |
 | `TumbleDegreesPerSecond` | 45 | rubble reads as rigid | rubble spins like a prop |
 
-The first two are clamped to a safe range when read. A wall carrying an
+**Splitting in flight (1.3.1).** These are on the preset, section **Wall | Debris**, and reach the wall with
+**Apply Preset**:
+
+| preset field | default | what it does |
+|---|---|---|
+| `DebrisPieceSizeCm` | 100 | a fallen piece bigger than this splits in flight into uneven parts of about this size; 0 keeps it whole |
+| `DebrisSplitDelayMin`, `DebrisSplitDelayMax` | 0.15, 0.4 | seconds the piece falls whole first; a hard hit splits it sooner |
+| `DebrisMaxActive` | 24 | falling pieces at once on one wall; a piece with no room for its parts stays whole |
+
+The first two knobs above (`SettleLinearVelocityThresholdCmS`, `SettleHoldSeconds`) are clamped to a safe range when read. A wall carrying an
 out-of-range value says so once at BeginPlay in a `HANGRISK` line.
 
 ## Table 4: rebar

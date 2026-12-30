@@ -20,6 +20,34 @@
 !!! note "Not released yet"
     This is a preview of the next version. Details may change before release.
 
+## 1.3.1
+
+**Rubble**
+
+- A big fallen piece falls whole for a moment, then splits in flight into big and medium parts instead of landing as
+  one slab. A hard hit splits it sooner. Set it on the wall preset, section **Wall | Debris**: **Debris Piece Size Cm**
+  (100; 0 keeps pieces whole), **Debris Split Delay Min** and **Max**. See
+  [Surface presets](surface-presets.md#table-3-rubble).
+- The parts are prepared a few at a time while the piece falls. When too many pieces fall at once, some stay whole.
+- New console variables: `grid.Debris.MaxBodies` (96, rubble bodies over all walls) and `grid.Debris.PartsBudgetMs`
+  (1.5, milliseconds a frame for preparing parts).
+
+**Fixes**
+
+- A bullet into the end of a wall thicker than 30 cm, a jamb or the side of a hole leaves a pit instead of a slit
+  through the whole thickness.
+- Multiplayer: a collapsing part no longer falls apart into narrow columns on clients.
+- Multiplayer: the first player to join no longer sees old damage as new, with falling pieces and dust.
+- Multiplayer: clients draw a wall with the thickness set on the server.
+- A packaged game uses the break patterns saved with the level instead of working them out again at load.
+- Single pixels of background no longer show through near damage.
+
+!!! note "After updating from 1.3.0"
+    - Open and save your levels once, so their walls carry break patterns this version can read.
+    - Walls already placed keep their old rubble until you press **Apply Preset**.
+    - If your game is already live, rebuild and ship the server and the client together: 1.3.0 and 1.3.1 builds
+      cannot play with each other.
+
 ## 1.3.0
 
 **Curved walls**
