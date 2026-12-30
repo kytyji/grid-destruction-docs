@@ -1005,6 +1005,10 @@ after BeginPlay.</p>
 <td>With a Dynamic navmesh, tick <strong>Do Fully Async Nav Data Gathering</strong> (<a href="../setup/#ai-navigation">Setup</a>). <code>grid.Rubble.FrameBudgetMs</code> caps the milliseconds a frame spends showing what fell.</td>
 </tr>
 <tr>
+<td>A big piece lands whole instead of splitting</td>
+<td>The wall was placed before 1.3.1: press <strong>Apply Preset</strong>. In a very large collapse some pieces stay whole on purpose; <code>grid.Debris.MaxBodies</code> sets the limit.</td>
+</tr>
+<tr>
 <td>A <code>HANGCHECK</code> warning in the log</td>
 <td>A piece was left standing with no support. Send the line and, if you can, the wall's damage snapshot.</td>
 </tr>
