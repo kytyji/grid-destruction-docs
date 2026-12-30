@@ -670,6 +670,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#140-coming-soon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.0 (coming soon)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#131" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#130" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -748,6 +770,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#140-coming-soon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.0 (coming soon)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#131" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#130" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -809,6 +853,56 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="140-coming-soon">1.4.0 (coming soon)<a class="headerlink" href="#140-coming-soon" title="Permanent link">&para;</a></h2>
+<p><strong>Mesh walls</strong></p>
+<ul>
+<li>Turn a mesh you already have into a destructible wall: select it in the level, right-click, <strong>Make Destructible
+  Wall</strong>. The intact wall keeps the mesh's own look, and it breaks along uneven pieces instead of squares.</li>
+<li>Panels, doors and slabs break from the front; crates, columns and furniture can break from every side.</li>
+<li>Each material breaks its own way: boards splinter, bricks part along their mortar, metal tears and bends, window
+  glass cracks from where it is first hit.</li>
+<li>Mesh walls and grid walls hold each other up, take the same damage calls, and replicate the same way: the server
+  decides every hit, and late joiners see the same holes.</li>
+</ul>
+<p><strong>Also in this version</strong></p>
+<ul>
+<li>Marks left by shots belong to the wall and go away with the material under them.</li>
+<li>Saved damage works on mesh walls too.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Not released yet</p>
+<p>This is a preview of the next version. Details may change before release.</p>
+</div>
+<h2 id="131">1.3.1<a class="headerlink" href="#131" title="Permanent link">&para;</a></h2>
+<p><strong>Rubble</strong></p>
+<ul>
+<li>A big fallen piece falls whole for a moment, then splits in flight into big and medium parts instead of landing as
+  one slab. A hard hit splits it sooner. Set it on the wall preset, section <strong>Wall | Debris</strong>: <strong>Debris Piece Size Cm</strong>
+  (100; 0 keeps pieces whole), <strong>Debris Split Delay Min</strong> and <strong>Max</strong>. See
+  <a href="../surface-presets/#table-3-rubble">Surface presets</a>.</li>
+<li>The parts are prepared a few at a time while the piece falls. When too many pieces fall at once, some stay whole.</li>
+<li>New console variables: <code>grid.Debris.MaxBodies</code> (96, rubble bodies over all walls) and <code>grid.Debris.PartsBudgetMs</code>
+  (1.5, milliseconds a frame for preparing parts).</li>
+</ul>
+<p><strong>Fixes</strong></p>
+<ul>
+<li>A bullet into the end of a wall thicker than 30 cm, a jamb or the side of a hole leaves a pit instead of a slit
+  through the whole thickness.</li>
+<li>Multiplayer: a collapsing part no longer falls apart into narrow columns on clients.</li>
+<li>Multiplayer: the first player to join no longer sees old damage as new, with falling pieces and dust.</li>
+<li>Multiplayer: clients draw a wall with the thickness set on the server.</li>
+<li>A packaged game uses the break patterns saved with the level instead of working them out again at load.</li>
+<li>Single pixels of background no longer show through near damage.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">After updating from 1.3.0</p>
+<ul>
+<li>Open and save your levels once, so their walls carry break patterns this version can read.</li>
+<li>Walls already placed keep their old rubble until you press <strong>Apply Preset</strong>.</li>
+<li>If your game is already live, rebuild and ship the server and the client together: 1.3.0 and 1.3.1 builds
+  cannot play with each other.</li>
+</ul>
+</div>
 <h2 id="130">1.3.0<a class="headerlink" href="#130" title="Permanent link">&para;</a></h2>
 <p><strong>Curved walls</strong></p>
 <ul>

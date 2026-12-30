@@ -2063,7 +2063,35 @@ a capped edge looks like a knife edge, raise <code>HoleRimThicknessFraction</cod
 </tr>
 </tbody>
 </table>
-<p>The first two are clamped to a safe range when read. A wall carrying an
+<p><strong>Splitting in flight (1.3.1).</strong> These are on the preset, section <strong>Wall | Debris</strong>, and reach the wall with
+<strong>Apply Preset</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>preset field</th>
+<th>default</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DebrisPieceSizeCm</code></td>
+<td>100</td>
+<td>a fallen piece bigger than this splits in flight into uneven parts of about this size; 0 keeps it whole</td>
+</tr>
+<tr>
+<td><code>DebrisSplitDelayMin</code>, <code>DebrisSplitDelayMax</code></td>
+<td>0.15, 0.4</td>
+<td>seconds the piece falls whole first; a hard hit splits it sooner</td>
+</tr>
+<tr>
+<td><code>DebrisMaxActive</code></td>
+<td>24</td>
+<td>falling pieces at once on one wall; a piece with no room for its parts stays whole</td>
+</tr>
+</tbody>
+</table>
+<p>The first two knobs above (<code>SettleLinearVelocityThresholdCmS</code>, <code>SettleHoldSeconds</code>) are clamped to a safe range when read. A wall carrying an
 out-of-range value says so once at BeginPlay in a <code>HANGRISK</code> line.</p>
 <h2 id="table-4-rebar">Table 4: rebar<a class="headerlink" href="#table-4-rebar" title="Permanent link">&para;</a></h2>
 <p>On the preset, section <strong>Wall | Rebar</strong>.</p>
